@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Amiri:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #150F0C;
+  color: #F1E7D3;
+  font-family: 'Jost', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #D4A344;
+  color: #150F0C;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #150F0C;
+}
+::-webkit-scrollbar-thumb {
+  background: #A87E2C;
+  border-radius: 6px;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #D4A344;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* hairline divider with diamond */
+.divider-diamond {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.divider-diamond::before,
+.divider-diamond::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #A87E2C, transparent);
+}
+
+.text-stroke-gold {
+  -webkit-text-stroke: 1px #D4A344;
+  color: transparent;
+}
